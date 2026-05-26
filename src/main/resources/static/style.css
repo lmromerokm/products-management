@@ -1,0 +1,299 @@
+/* =============================================
+   Variables y reset
+   ============================================= */
+:root {
+  --primary:    #2563eb;
+  --primary-h:  #1d4ed8;
+  --danger:     #dc2626;
+  --danger-h:   #b91c1c;
+  --warn-bg:    #fef9c3;
+  --warn-border:#facc15;
+  --warn-text:  #92400e;
+  --ok-color:   #16a34a;
+  --prox-color: #d97706;
+  --cad-color:  #dc2626;
+  --bg:         #f1f5f9;
+  --card-bg:    #ffffff;
+  --border:     #e2e8f0;
+  --text:       #1e293b;
+  --muted:      #64748b;
+  --radius:     10px;
+  --shadow:     0 2px 8px rgba(0,0,0,.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =============================================
+   Header
+   ============================================= */
+header {
+  background: var(--primary);
+  color: white;
+  padding: 1.1rem 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.5px; }
+
+/* =============================================
+   Layout
+   ============================================= */
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* =============================================
+   Card
+   ============================================= */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+/* =============================================
+   Alertas de caducidad próxima
+   ============================================= */
+.alerta-banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 5px solid var(--warn-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+.alerta-banner h3 {
+  color: var(--warn-text);
+  font-size: 1rem;
+  margin-bottom: .5rem;
+}
+.alerta-banner ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.alerta-item {
+  background: #fde68a;
+  border: 1px solid var(--warn-border);
+  border-radius: 20px;
+  padding: .25rem .75rem;
+  font-size: .85rem;
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+/* =============================================
+   Formulario
+   ============================================= */
+#form-section h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.form-group label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+.form-group input {
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .95rem;
+  transition: border-color .2s;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.form-actions { display: flex; gap: .75rem; }
+
+/* =============================================
+   Botones
+   ============================================= */
+.btn {
+  padding: .5rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+
+.btn-primary  { background: var(--primary); color: white; }
+.btn-primary:hover  { background: var(--primary-h); }
+
+.btn-secondary { background: var(--border); color: var(--text); }
+.btn-secondary:hover { background: #cbd5e1; }
+
+.btn-danger  { background: var(--danger); color: white; }
+.btn-danger:hover  { background: var(--danger-h); }
+
+.btn-sm { padding: .3rem .7rem; font-size: .8rem; }
+
+/* =============================================
+   Tabla
+   ============================================= */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.table-header h2 { font-size: 1.1rem; }
+
+.filtros {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.filtros input, .filtros select {
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .88rem;
+}
+.filtros input { min-width: 220px; }
+.filtros input:focus, .filtros select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+#tabla-container { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+thead {
+  background: #f8fafc;
+  border-bottom: 2px solid var(--border);
+}
+th {
+  text-align: left;
+  padding: .7rem 1rem;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--muted);
+}
+td {
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+
+/* =============================================
+   Badges de estado
+   ============================================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem .65rem;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.badge-ok      { background: #dcfce7; color: var(--ok-color); }
+.badge-proximo { background: #fef9c3; color: var(--prox-color); }
+.badge-caducado{ background: #fee2e2; color: var(--cad-color); }
+
+/* =============================================
+   Acciones en tabla
+   ============================================= */
+.acciones { display: flex; gap: .4rem; }
+
+/* =============================================
+   Mensaje vacío
+   ============================================= */
+.msg-vacio {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* =============================================
+   Modal
+   ============================================= */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn .15s ease;
+}
+.modal {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2rem;
+  width: min(400px, 90vw);
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+.modal h3 { margin-bottom: .5rem; }
+.modal p  { color: var(--muted); margin-bottom: 1.5rem; font-size: .95rem; }
+.modal-actions { display: flex; gap: .75rem; justify-content: flex-end; }
+
+/* =============================================
+   Toast
+   ============================================= */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  z-index: 200;
+}
+.toast {
+  padding: .75rem 1.2rem;
+  border-radius: 8px;
+  color: white;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  animation: slideIn .25s ease;
+  max-width: 300px;
+}
+.toast-success { background: #16a34a; }
+.toast-error   { background: var(--danger); }
+
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0 } to { transform: translateX(0); opacity: 1 } }

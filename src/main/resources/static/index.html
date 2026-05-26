@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Productos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🛒 Gestor de Productos</h1>
+  </header>
+
+  <main>
+
+    <!-- Alertas de caducidad próxima -->
+    <section id="alertas-container"></section>
+
+    <!-- Formulario alta / edición -->
+    <section class="card" id="form-section">
+      <h2 id="form-title">Añadir producto</h2>
+      <form id="producto-form">
+        <input type="hidden" id="producto-id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Ej: Leche entera" required />
+          </div>
+          <div class="form-group">
+            <label for="tipoComida">Tipo de comida</label>
+            <input type="text" id="tipoComida" placeholder="Ej: Lácteos" required />
+          </div>
+          <div class="form-group">
+            <label for="fechaCaducidad">Fecha de caducidad</label>
+            <input type="date" id="fechaCaducidad" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-guardar">💾 Guardar</button>
+          <button type="button" class="btn btn-secondary" id="btn-cancelar" style="display:none">✕ Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros y lista -->
+    <section class="card">
+      <div class="table-header">
+        <h2>Listado de productos</h2>
+        <div class="filtros">
+          <input type="text" id="filtro-texto" placeholder="🔍 Buscar por nombre o tipo..." />
+          <select id="filtro-estado">
+            <option value="todos">Todos</option>
+            <option value="ok">En buen estado</option>
+            <option value="proximo">Próximo a caducar</option>
+            <option value="caducado">Caducado</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tabla-container">
+        <table id="tabla-productos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Fecha caducidad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body">
+            <!-- Filas generadas por JS -->
+          </tbody>
+        </table>
+        <p id="msg-vacio" style="display:none" class="msg-vacio">No se encontraron productos.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal confirmación borrado -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <h3>¿Eliminar producto?</h3>
+      <p id="modal-texto"></p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="btn-confirm-delete">Eliminar</button>
+        <button class="btn btn-secondary" id="btn-cancel-delete">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notificaciones -->
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
